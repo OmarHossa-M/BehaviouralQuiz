@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behavioral Sciences MCQ Quiz 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#667eea; --secondary:#764ba2; --success:#48bb78; --danger:#f56565; --warning:#ed8936; --dark:#1a202c; --gray:#a0aec0; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Poppins',sans-serif; background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; color:var(--dark); overflow-x:hidden; }
+        .bg-animation { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+        .particle { position:absolute; border-radius:50%; background:rgba(255,255,255,0.15); animation:float linear infinite; }
+        @keyframes float { 0%,100%{ transform:translateY(0); opacity:0.3; } 50%{ transform:translateY(-30px); opacity:0.6; } }
+        .app-container { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:20px; min-height:100vh; }
+        .app-header { text-align:center; padding:30px 20px; color:white; }
+        .app-header h1 { font-size:2.5rem; font-weight:700; margin-bottom:10px; text-shadow:2px 2px 4px rgba(0,0,0,0.2); }
+        .app-header p { font-size:1.1rem; opacity:0.9; }
+        .card { background:rgba(255,255,255,0.95); border-radius:20px; padding:30px; margin-bottom:20px; box-shadow:0 10px 40px rgba(0,0,0,0.15); backdrop-filter:blur(10px); transition:transform 0.3s,box-shadow 0.3s; }
+        .card:hover { transform:translateY(-3px); box-shadow:0 15px 50px rgba(0,0,0,0.2); }
+        .welcome-screen { text-align:center; }
+        .card-icon { font-size:4rem; color:var(--primary); margin-bottom:20px; }
+        .quiz-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; margin:25px 0; }
+        .stat-box { background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; padding:18px 15px; border-radius:15px; text-align:center; }
+        .stat-box .stat-number { font-size:2rem; font-weight:700; }
+        .stat-box .stat-label { font-size:0.85rem; opacity:0.9; }
+        .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 32px; border-radius:50px; border:none; font-family:'Poppins',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; transition:all 0.3s; text-decoration:none; color:white; }
+        .btn-primary { background:linear-gradient(135deg,var(--primary),var(--secondary)); box-shadow:0 5px 20px rgba(102,126,234,0.4); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(102,126,234,0.5); }
+        .btn-secondary { background:linear-gradient(135deg,#e2e8f0,#cbd5e0); color:var(--dark); }
+        .btn-secondary:hover { background:linear-gradient(135deg,#cbd5e0,#a0aec0); transform:translateY(-2px); }
+        .btn-danger { background:linear-gradient(135deg,var(--danger),#e53e3e); }
+        .btn-group { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; margin-top:25px; }
+        .chapter-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:15px; margin-top:20px; }
+        .chapter-card { background:white; border-radius:15px; padding:20px; cursor:pointer; border:2px solid transparent; transition:all 0.3s; position:relative; overflow:hidden; }
+        .chapter-card:hover { border-color:var(--primary); transform:translateY(-3px); box-shadow:0 10px 30px rgba(102,126,234,0.2); }
+        .chapter-card.active { border-color:var(--primary); background:linear-gradient(135deg,#f0f4ff,#e8eeff); }
+        .chapter-card h4 { font-size:1rem; color:var(--dark); margin-bottom:5px; }
+        .chapter-card span { font-size:0.85rem; color:var(--gray); }
+        .chapter-card .check-icon { position:absolute; top:10px; right:10px; color:var(--primary); font-size:1.2rem; opacity:0; transition:opacity 0.3s; }
+        .chapter-card.active .check-icon { opacity:1; }
+        .screen { display:none; }
+        .screen.active { display:block; }
+        .quiz-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; flex-wrap:wrap; gap:10px; }
+        .quiz-title { color:white; font-size:1.2rem; font-weight:600; }
+        .quiz-progress { background:rgba(255,255,255,0.2); height:8px; border-radius:4px; flex:1; margin:0 15px; max-width:300px; overflow:hidden; }
+        .quiz-progress-bar { background:white; height:100%; border-radius:4px; transition:width 0.5s; width:0%; }
+        .quit-btn { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:white; padding:8px 16px; border-radius:25px; cursor:pointer; font-family:'Poppins',sans-serif; font-weight:500; }
+        .quit-btn:hover { background:rgba(255,255,255,0.3); }
+        .timer-container { text-align:center; margin-bottom:20px; }
+        .time-display { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.15); color:white; padding:8px 20px; border-radius:25px; font-size:1rem; font-weight:600; }
+        .question-card { animation:fadeInUp 0.5s ease; }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+        .question-number { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; padding:6px 18px; border-radius:25px; font-size:0.9rem; font-weight:600; margin-bottom:15px; }
+        .chapter-tag { display:inline-block; background:#edf2f7; color:#4a5568; padding:4px 12px; border-radius:12px; font-size:0.75rem; margin-bottom:15px; }
+        .question-text { font-size:1.15rem; line-height:1.7; color:var(--dark); margin-bottom:25px; font-weight:500; }
+        .options-container { display:flex; flex-direction:column; gap:12px; }
+        .option { display:flex; align-items:flex-start; gap:15px; padding:16px 20px; border:2px solid #e2e8f0; border-radius:15px; cursor:pointer; transition:all 0.3s; background:white; }
+        .option:hover { border-color:var(--primary); background:#f7fafc; transform:translateX(5px); }
+        .option.selected { border-color:var(--primary); background:linear-gradient(135deg,#f0f4ff,#e8eeff); }
+        .option.disabled { pointer-events:none; opacity:0.7; }
+        .option-letter { flex-shrink:0; width:36px; height:36px; border-radius:50%; background:#edf2f7; display:flex; align-items:center; justify-content:center; font-weight:600; color:#718096; }
+        .option.selected .option-letter { background:var(--primary); color:white; }
+        .option-text { flex:1; padding-top:6px; line-height:1.5; }
+        .nav-buttons { display:flex justify-content:space-between; margin-top:25px; flex-wrap:wrap; gap:10px; }
+        .feedback-box { margin-top:20px; padding:20px; border-radius:15px; display:none; animation:fadeInUp 0.4s; }
+        .feedback-box.show { display:block; }
+        .feedback-correct { background:#f0fff4; border:2px solid var(--success); color:var(--success); }
+        .feedback-incorrect { background:#fff5f5; border:2px solid var(--danger); color:var(--danger); }
+        .feedback-box h4 { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+        .results-screen { text-align:center; }
+        .result-circle { width:180px; height:180px; border-radius:50%; background:conic-gradient(var(--primary) var(--progress), #e2e8f0 var(--progress)); margin:0 auto 30px; display:flex; align-items:center; justify-content:center; position:relative; }
+        .result-circle::before { content:''; position:absolute; width:150px; height:150px; background:white; border-radius:50%; }
+        .result-circle span { position:relative; z-index:1; font-size:2.5rem; font-weight:700; color:var(--primary); }
+        .result-message { font-size:1.5rem; font-weight:600; margin-bottom:10px; }
+        .result-subtext { color:#666; margin-bottom:30px; }
+        .result-breakdown { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:25px 0; text-align:left; }
+        .breakdown-item { background:#f7fafc; padding:15px; border-radius:12px; }
+        .breakdown-item h5 { font-size:0.85rem; color:var(--gray); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px; }
+        .breakdown-item p { font-size:1.3rem; font-weight:700; }
+        .review-section { margin-top:30px; text-align:left; }
+        .review-section h3 { font-size:1.3rem; margin-bottom:20px; color:var(--dark); }
+        .review-item { background:#f7fafc; border-radius:12px; padding:15px 20px; margin-bottom:10px; border-left:4px solid var(--gray); display:flex; justify-content:space-between; align-items:center; }
+        .review-item.correct-item { border-left-color:var(--success); }
+        .review-item.incorrect-item { border-left-color:var(--danger); }
+        .review-item span { font-weight:600; }
+        .review-item i { font-size:1.1rem; }
+        .correct-item i { color:var(--success); }
+        .incorrect-item i { color:var(--danger); }
+        .confetti { position:fixed; width:10px; height:10px; background:var(--primary); animation:confetti-fall 3s ease-out forwards; z-index:1000; }
+        @keyframes confetti-fall { 0%{ transform:translateY(-100px) rotate(0deg); opacity:1; } 100%{ transform:translateY(100vh) rotate(720deg); opacity:0; } }
+        .theme-toggle { position:fixed; top:20px; right:20px; z-index:100; background:rgba(255,255,255,0.2); border:none; color:white; width:40px; height:40px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.2rem; }
+        @media(max-width:600px){ .app-header h1{font-size:1.8rem;} .card{padding:20px;} .quiz-header{flex-direction:column;text-align:center;} .btn-group{flex-direction:column;width:100%;} .btn{width:100%;} }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+    <div class="app-container">
+        <div class="app-header">
+            <h1><i class="fas fa-brain"></i> Behavioral Sciences</h1>
+            <p>MCQ Quiz 2026 - Test Your Knowledge</p>
+        </div>
+        <div class="screen active" id="welcomeScreen">
+            <div class="card welcome-screen">
+                <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h2>Ready to Challenge Yourself?</h2>
+                <p style="color:#666;margin-bottom:25px;line-height:1.7;">Select chapters, choose the number of questions, and start testing your knowledge! This is designed to be a clean, professional and fun experience for medical students.</p>
+                <div class="quiz-stats">
+                    <div class="stat-box"><div class="stat-number" id="totalQCount">0</div><div class="stat-label">Questions</div></div>
+                    <div class="stat-box"><div class="stat-number" id="totalChapters">0</div><div class="stat-label">Chapters</div></div>
+                    <div class="stat-box"><div class="stat-number"><i class="fas fa-stopwatch"></i></div><div class="stat-label">Timed</div></div>
+                </div>
+                <div style="text-align:left;margin-top:25px;">
+                    <h3 style="margin-bottom:15px;font-size:1.1rem;"><i class="fas fa-book-open"></i> Select Chapters:</h3>
+                    <div class="chapter-grid" id="chapterGrid"></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="startQuiz()"><i class="fas fa-play"></i> Start Quiz</button>
+                    <button class="btn btn-secondary" onclick="selectAllChapters()"><i class="fas fa-check-double"></i> Select All</button>
+                </div>
+            </div>
+        </div>
+        <div class="screen" id="quizScreen">
+            <div class="quiz-header">
+                <div class="quiz-title"><i class="fas fa-brain"></i> Quiz Mode</div>
+                <div class="quiz-progress"><div class="quiz-progress-bar" id="progressBar"></div></div>
+                <button class="quit-btn" onclick="quitQuiz()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="timer-container">
+                <div class="time-display" id="timerDisplay"><i class="fas fa-hourglass-half"></i> <span id="timerText">00:00</span></div>
+            </div>
+            <div class="card question-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <span class="question-number" id="qNumber">Question 1</span>
+                    <span class="chapter-tag" id="qChapter">Chapter</span>
+                </div>
+                <div class="question-text" id="qText">Loading question...</div>
+                <div class="options-container" id="qOptions"></div>
+                <div class="feedback-box feedback-correct" id="feedbackCorrect">
+                    <h4><i class="fas fa-check-circle"></i> Great selection!</h4>
+                    <p>You've selected your answer. Navigate to the next question when ready.</p>
+                </div>
+                <div class="feedback-box feedback-incorrect" id="feedbackIncorrect">
+                    <h4><i class="fas fa-info-circle"></i> Note</h4>
+                    <p id="noteText"></p>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="screen" id="resultsScreen">
+            <div class="card results-screen">
+                <div class="result-circle" id="resultCircle" style="--progress:0%;"><span id="resultPercent">0%</span></div>
+                <div class="result-message" id="resultMessage">Quiz Complete!</div>
+                <div class="result-subtext" id="resultSubtext">Let's see how you did.</div>
+                <div class="result-breakdown">
+                    <div class="breakdown-item"><h5>Answered</h5><p id="answeredCount" style="color:var(--primary);">0</p></div>
+                    <div class="breakdown-item"><h5>Skipped</h5><p id="skippedCount" style="color:var(--warning);">0</p></div>
+                    <div class="breakdown-item"><h5>Time</h5><p id="timeTaken">00:00</p></div>
+                    <div class="breakdown-item"><h5>Total</h5><p id="totalQuizQ">0</p></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="restartQuiz()"><i class="fas fa-redo"></i> Try Again</button>
+                    <button class="btn btn-secondary" onclick="goHome()"><i class="fas fa-home"></i> Main Menu</button>
+                </div>
+                <div class="review-section">
+                    <h3><i class="fas fa-clipboard-list"></i> Review Answers</h3>
+                    <div id="reviewList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script type="text/plain" id="rawData">
+=== CHAPTER (1) ===
+Introduction to Psychology
+1. Psychology is defined as:
+a. The study of mind and behavior.
+b. The study of mind.
+c. The scientific study of behavior.
+d. The scientific study of mind and behavior.
+
+2. Fields of psychology include:
+a. Developmental psychology.
+b. Experimental psychology.
+c. Social psychology.
+d. All of the above.
+
+3. By the late nineteenth century, a new definition of psychology had gained favor. Psychology was said to be the science of...
+a. Mind.
+b. Consciousness.
+c. Computers.
+d. Behavior.
+e. Philosophy.
+N.B. if you chose mind: the late 19th century was the time behaviorism started its dominance in psychology. Around that time, talk of "mind" became almost taboo for psychologists who were concerned with being scientific.
+
+4. Behavioral approach in psychology deals with:
+a. The external stimuli of the environment.
+b. The unconscious motives.
+c. The biological changes.
+d. All of the above.
+
+5. Fields of psychology include:
+a. Developmental psychology.
+b. Experimental psychology.
+c. Social psychology.
+d. All of the above.
+
+6. A clinical psychologist works in all of the following EXCEPT
+a. Marital therapy.
+b. Pharmacotherapy.
+c. Diagnostic interviews.
+d. Cognitive behavioral psychotherapy.
+
+7. The debate among psychologists regarding the relative contributions of environment and heredity to the developmental process is called
+a. The critical period.
+b. The nature-nurture controversy.
+c. The stage controversy.
+d. Behaviorism.
+
+=== CHAPTER (2) ===
+Basics of Research Methodology and Statistics
+1. Odds ratio of a disease is defined as:
+a. The frequency of occurrence of such disease divided by the frequency of non-occurrence.
+b. The rate of disease in the exposed group.
+c. The rate of a variable in the whole population.
+d. The difference between the cases and the control group.
+
+2. The following is true about the types of data collected in a study EXCEPT
+a. Gender is a type of categorical or qualitative data.
+b. Weight is a type of qualitative data.
+c. Level of education is a type of quantitative ordinal data.
+d. Age is a type of quantitative continuous data.
+
+3. A sensitive experiment is one that
+a. Has several conditions of the independent variable.
+b. Examines individual differences variables.
+c. Can detect even a small effect of an independent variable.
+d. Has a great deal of error variation.
+
+4. How can we determine if a test has good validity?
+a. It produces the same result when it is given at different times to the same group of people.
+b. It produces the same result no matter which version of the test is used.
+c. It measures what it is supposed to measure.
+d. All of the questions on it can be answered accurately by the subject.
+
+5. What is the most frequently occurring score in a data distribution called?
+a. Mode.
+b. Standard deviation.
+c. Range.
+d. Median.
+
+6. What is the difference between the highest and lowest scores in a data distribution called?
+a. Mode.
+b. Standard deviation.
+c. Range.
+d. Median.
+
+7. In order to have a sound scientific experiment, which of the following criteria should be ensured?
+a. Good sampling from the target population.
+b. Appropriate research design to the question of the study.
+c. Good measurement of the variable of interest.
+d. All of the above.
+e. None of the above.
+
+8. In analyzing data, measurements are sometimes categorical, for example "smiles" or "frowns". This type of measurement is called
+a. Qualitative measurement.
+b. Quantitative measurement.
+c. Reliability.
+d. Validity.
+e. Psychometrics.
+
+=== CHAPTER (3) ===
+Brain Structures in Relation to Psychology
+1. Which of the following is NOT controlled by the hypothalamus?
+a. Sex.
+b. Eating and drinking.
+c. Temperature control.
+d. Posture.
+
+2. Which of the following is most involved in the production of emotion?
+a. The occipital lobe.
+b. The limbic system.
+c. The medulla.
+d. The pituitary gland.
+
+3. Which of the following changes would you expect to occur in someone whose frontal lobes were damaged in an accident?
+a. Development of blank spots in the visual field.
+b. Reduced capacity to hear high frequency sounds.
+c. Reduced reasoning and planning abilities and changes in personality.
+d. Inability to demonstrate complex motor skills.
+
+4. In the brain, the function of the reticular formation is similar to the hotel service known as
+a. Advance registration.
+b. Restaurant.
+c. Wake-up call.
+d. Housekeeping and cleaning service.
+
+5. The major link between the brain and the glandular system is the
+a. Hypothalamus.
+b. Pituitary.
+c. Meningeal system.
+d. Midbrain.
+
+6. Bodily sensations such as touch, temperature, and pressure register in which brain area?
+a. The occipital lobes.
+b. The parietal lobes.
+c. The temporal lobes.
+d. The frontal lobes.
+
+7. You are walking through a dark part of town, carrying a large amount of cash. Behind, you hear a door open and close suddenly, and you immediately run away rapidly. The part of the forebrain mainly responsible for your fear reaction is the
+a. Hippocampus.
+b. Medulla.
+c. Cerebrum.
+d. Amygdala.
+
+8. Limbic System plays a role in
+a. Formation of emotional memories.
+b. Emotional reactions and behavior.
+c. Control of movement.
+d. All of the above.
+
+9. Corpus Callosum is
+a. A band of nerve fibers connecting the two hemispheres of the brain.
+b. A band of nerve fibers separating the two hemispheres.
+c. Both (a) and (b).
+d. Is a form of emotion.
+
+10. Which of the following neurotransmitters is associated specifically with memory and its deficiency is associated with dementia:
+a. Serotonin.
+b. Norepinephrine.
+c. Dopamine.
+d. Acetylcholine.
+
+=== CHAPTER (4) ===
+Developmental Psychology
+1. Developmental psychology is a branch of psychology concerned with:
+a. Factors that shape behavior from birth to old age.
+b. Social relation.
+c. Frustration.
+d. Aggression.
+
+2. Kohlberg identified the three levels of moral development as the
+a. Preconventional, conventional, and postconventional.
+b. Conditional, unconditional, and postconditional.
+c. Self-interested, social, and personal.
+d. Premoral, conventional, and postethical.
+
+3. A toddler learning to use the toilet who sometimes feels bad when he or she "messes up" is at Erikson's stage called
+a. Identity versus role confusion.
+b. Initiative versus guilt.
+c. Autonomy versus shame and doubt.
+d. Intimacy versus isolation.
+
+4. Parameters of development include:
+a. Physical development.
+b. Cognitive development.
+c. Psychosocial development.
+d. All of the above.
+
+5. According to Jean Piaget cognitive development theory, the concrete operational stage is characterized by:
+a. Symbolic thinking
+b. Grasping concepts of conservation of mass and understanding relations.
+c. Forming hypothesis and systematically testing them
+d. Occurring in ages form 2 to 7 years old
+
+6. Which represents the correct order of Piaget's stages of intellectual development?
+a. Sensorimotor, concrete operational, formal operational, post operational
+b. Preoperational, concrete operational, formal operational, sensorimotor
+c. Sensorimotor, preoperational, concrete operational, formal operational
+d. Preoperational, informal operational, formal operational, post operational
+
+7. In moral development, conventional conformity means:
+a. The individual behaves appropriately to avoid punishment.
+b. The individual behaves appropriately to avoid disapproval by others.
+c. The individual behaves appropriately to receive a reward.
+d. The individual behaves appropriately to respect rules and laws.
+
+8. Which of the following most clearly demonstrates the existence of emotional attachment?
+a. Separation anxiety.
+b. Learning to walk.
+c. Imprinting.
+d. Language development.
+
+9. A child is largely nonverbal, is learning to coordinate purposeful movements with sense information, and is developing the concept of object permanence. The child is in Piaget's stage.
+a. Sensorimotor.
+b. Preoperational.
+c. Concrete operational.
+d. Formal operations.
+
+10. Physical growth and development is called
+a. Readiness.
+b. Maturation.
+c. Mobility.
+d. Heredity.
+
+=== CHAPTER (5) ===
+Psychology of Personality
+1. The five-dimension model of personality postulated by Esyenckincludes:
+a. Social interactionism.
+b. Neuroticism.
+c. Agreeableness.
+d. Sense of humor.
+
+2. According to Kelly, which of the following experiences is the result of our constructs' being unable to predict events well?
+a. Anxiety.
+b. Viscertonia.
+c. Role confusion.
+d. Identity crises.
+
+3. Which pair of theorists shares a major interest in introversion-extraversion as a fundamental aspect of personality?
+a. Cattell and Allport.
+b. Jung and Eysenck.
+c. Freud and Jung.
+d. Eysenck and All port.
+
+4. Maslow called the higher needs
+a. Biological needs.
+b. Deficit or deficiency needs.
+c. Satisfaction needs.
+d. Growth or being needs.
+
+5. The humanistic theory of personality proposed by Carl Rogers is called:
+a. Client-centered approach.
+b. Construct revision approach.
+c. Fixed role approach.
+d. Rational-emotive approach.
+
+6. The unconscious contains
+a. Material that can easily be brought to awareness.
+b. Everything we are aware of at a given moment.
+c. Repressed memories and emotions.
+d. Thoughts, perceptions, and memories.
+
+7. According to Freud, the id is governed by the
+a. Pleasure principle.
+b. Reality principle.
+c. Ego ideal.
+d. Creature comfort principle.
+
+8. One of Freud's major contributions was his
+a. Belief that the first years of life help to shape personality.
+b. Belief in the concept of libido, sexual desires, and biological instincts.
+c. Discovery of complexes during the genital stage.
+d. Elaboration of the humanistic approach to personality development.
+
+9. A defining characteristic of traits is that they are
+a. Biological and fixed
+b. Observed.
+c. Evaluative.
+d. Enduring.
+
+10. The key idea in the behavioristic view is that
+a. Behavior is shaped and controlled by one's environment.
+b. Behavior is the result of clashing forces with the personality.
+c. Behavior can be understood in terms of the mental processing of information.
+d. Environment plays a very small role in controlling one's behavior.
+
+11. The humanistic viewpoint emphasizes which of the following?
+a. Free will, self-image, and self-actualization.
+b. Determinism, the unconscious and biological drives.
+c. Natural selection and practical skills.
+d. The idea that "the environment is the key causal matrix."
+
+12. Which of the following is an unconscious personality structure made up of the reality self, responsible for compromising and maintaining harmony?
+a. Superego.
+b. Id.
+c. Ego.
+d. Subconscious.
+
+=== CHAPTER (6) ===
+Psychology of Learning
+1. Pavlov is famous for his work in:
+a. Contingent conditioning.
+b. Operant conditioning.
+c. Classical conditioning.
+d. Oppositional conditioning.
+
+2. Thorndike developed the:
+a. Law of effort.
+b. Law of energy.
+c. Law of effusion.
+d. Law of effect.
+
+3. A bakery gives customers a free pastry after every 6 pastry purchases. This is an example of what kind of reinforcement schedule?
+a. Fixed interval.
+b. Fixed ratio.
+c. Variable interval.
+d. Variable ratio.
+
+4. In classical conditioning, UR and CR are:
+a. Opposite behaviours.
+b. The same behavior.
+c. The result of extinction.
+d. The same stimulus.
+
+5. Giving a student extra homework after they misbehave in class is an example of:
+a. Positive punishment.
+b. Negative punishment.
+c. Positive reinforcement.
+d. Negative reinforcement.
+
+6. After being bitten by a big dog, Ahmed was scared of other big dogs but he was not scared of little dogs. This pattern demonstrates:
+a. Shaping.
+b. Generalization.
+c. Discrimination.
+d. Latent learning.
+
+7. Positive reinforcement the likelihood of a behaviour, and negative reinforcement the likelihood of behaviour.
+a. Increases, increases.
+b. Decreases, decreases.
+c. Increases, decreases.
+d. Decreases, increases.
+
+=== CHAPTER (7) ===
+Psychology of Attention & Perception
+1. If object A overlaps object B we perceive object A as being closer. Which depth cue are we using?
+a. Relative size
+b. Linear perspective
+c. Proximity
+d. Interposition.
+
+2. Your ability to focus on a TV show while ignoring the noise of your partner nagging about supper illustrates:
+a. Synesthesia
+b. Selective attention
+c. Sensory attention
+d. Sensory adaptation
+
+3. Certain alterations in the colour of objects occur depending upon their relative distances from the observer. For this reason, distant hills look blue on account of the light rays travelling through haze. This illustrates:
+a. Linear Perspective
+b. Monocular cue
+c. Aerial Perspective
+d. Visual Acuity
+e. Scotopic Vision
+
+4. Attention to irrelevant stimuli that are not a part of the main assigned task is called
+a. Distraction
+b. Shifting of Attention
+c. Span of attention
+d. Involuntary Attention
+e. Voluntary Attention
+
+5. Monoocular cue for depth perception is
+a. Arial perspective
+b. Linear perspective
+c. Gradient of texture
+d. All of the above.
+
+6. When familiar large objects look smaller than they are known to be, they are regarded as being at a distance. This is an instance of what is called:
+a. Visual Acuity
+b. Monocular cue
+c. Linear Perspective
+d. Scotopic Vision
+e. Pliotopic Vision.
+
+7. When the sense organs are oriented towards the environment and are actively seeking information to produce meaning we call it-
+a. Obtained Perception
+b. Illusion
+c. Hallucination
+d. Attention
+e. Distraction
+
+=== CHAPTER (8) ===
+Psychology of Memory
+1. The definition of memory is that it is an active system that receives, organizes, and:
+a. Stores information.
+b. Decays information.
+c. Filters all incoming information.
+d. Discards old information.
+
+2. The first step in placing information into memory storage is:
+a. Mnemonic memory.
+b. Short-term memory.
+c. Sensory memory.
+d. Rehearsal.
+
+3. Essay questions tend to be more difficult than multiple choices because with an essay question:
+a. There are more cues to stimulate memory.
+b. Recall is required rather than recognition.
+c. There is more proactive inhibition.
+d. There is more interference possible.
+
+4. The first step in placing information into memory storage is
+a. Mnemonic memory.
+b. Short-term memory.
+c. Sensory memory.
+d. Rehearsal.
+
+5. Procedural memory, unlike declarative memory is responsible for:
+a. Records facts.
+b. Preserves images.
+c. Includes sounds and smells.
+d. Involves the hippocampus.
+e. Involves sequences or routines.
+
+6. Why are mnemonic devices effective?
+a. To remember material, you must first pay attention to it.
+b. Memory depends on the strategy of memory organization and how often it is rehearsed.
+c. Memory depends on retrieval strategies.
+d. They stir up emotions.
+
+7. The process of holding information in memory is referred to as
+a. Retrieval.
+b. Encoding.
+c. Storage.
+d. Organization.
+
+8. The storage capacity of long-term memory is best described as
+a. A single item.
+b. About seven items.
+c. About seven volumes.
+d. Limitless.
+
+9. The inability to recall events preceding an accident involving injuries to the head is called:
+a. Retrograde amnesia.
+b. Prograde amnesia.
+c. Motivated forgetting.
+d. Cognitive blockage.
+
+10. According to the interference theory of forgetting,
+a. Memory capacity is limited so that when new information is brought in, older memories must be removed.
+b. New learning can inhibit the retrieval of stored memory, and vice-versa.
+c. Forgetting is directly related to the complexity and meaningfulness of the incoming information.
+d. Cues present at the time of learning interfere with memory retrieval.
+
+=== CHAPTER (9) ===
+Psychology of Thinking
+1. Concept formation refers to
+a. The organization of phonemes and morphemes into meaningful thoughts.
+b. The application of transformation rules to basic sentences.
+c. Inductive as opposed to deductive thinking.
+d. Organizing experiences into meaningful categories.
+
+2. A rigid mental set can be a barrier to problem solving. Which of the following refers to a similar barrier to problem solving?
+a. Oversimplification.
+b. Invalid reasoning.
+c. Functional fixedness.
+d. Divergent problem solving.
+
+3. A problem-solving rule or procedure that, when followed step by step, assures that a correct solution will be found is known as:
+a. Mental set.
+b. Trial and error.
+c. Algorithm.
+d. Insight.
+
+4. The cognitive process known as divergent thinking occurs when an individual freely considers a variety of potential solutions to artistic, literary, scientific, or practical problems.
+a. Heuristic.
+b. Extravagant.
+c. Convergent.
+d. Divergent.
+
+5. A heuristic represents a general principle that guides problem solving, though it does not guarantee a correct solution.
+a. Mental set.
+b. Heuristic.
+c. Algorithm.
+d. Insight.
+
+6. Words or ideas representing a class of objects are called
+a. Abstractions.
+b. Attributes.
+c. Thoughts.
+d. Concepts.
+
+7. The stage of creative thought during which problem solving proceeds at a subconscious level is the stage.
+a. Incubation
+b. Orientation
+c. Preparation
+d. Illumination
+
+8. Patient Jones is told that an operation has a 10 percent chance of failure, whereas patient Smith is told that the same operation has a 90 percent chance of success. If Jones chooses not to have the surgery, while Smith chooses to have the surgery, to what psychological phenomenon could you attribute this outcome?
+a. Representative heuristic
+b. Availability heuristic
+c. Framing effects
+d. Functional fixedness
+
+9. The inability to realize that a problem can be solved by using a familiar object in an unusual way is likely due to a mental set known as:
+a. Functional fixedness
+b. Divergent thinking
+c. Convergent thinking
+d. Creative thinking
+
+10. In decision making, the availability heuristic represents the tendency to estimate the probability of an event by how easily relevant instances of it come to mind.
+a. Representative heuristic.
+b. Availability heuristic.
+c. Framing effects.
+d. Functional fixedness.
+
+=== CHAPTER (10) ===
+Intelligence
+1. Aptitude is the capacity for learning certain and specific abilities.
+a. Achievement
+b. Intelligence
+c. Aptitude
+d. Scholastic
+
+2. Howard Gardner has theorized all of the following types of intelligence EXCEPT
+a. Language.
+b. Creativity.
+c. Interpersonal skills.
+d. Intrapersonal skills.
+
+3. The distribution of IQ scores:
+a. Is approximately normal or bell-shaped.
+b. Shows that most people score between 80 and .
+c. Reveals a difference in the average for men and women.
+d. Falls off abruptly above .
+
+4. IQ may be defined as:
+a. Mental age (MA) /Chronological age (CA) x100.
+b. Chronological age (CA)/Mental age (MA) x100.
+c. Mental age (MA)/ x Chronological age (CA).
+d. Mental age (MA) x Chronological age (CA) x .
+
+5. If a girl has an intelligence quotient is , we know that she has a
+a. Perfect score on a set of age-related tests.
+b. Test performance superior to 90% of other children the same age who took the test.
+c. Mental age typical of children who have the same chronological age.
+d. Mental age below those of children with the same chronological age.
+
+6. Robert Sternberg developed the Tri-archic theory of intelligence, which he believed is comprised of 3 types of intelligence:
+a. Interpersonal, intrapersonal, creative.
+b. Interpersonal, analytical, practical.
+c. Practical, creative, interpersonal.
+d. Analytical, creative, practical.
+e. Creative, intrapersonal, practical.
+
+7. Charles Spearman believed that a single determinant was responsible for a person's overall intelligence
+a. Triarchic.
+b. 7 primary abilities.
+c. Creativity.
+d. G factor.
+e. T factor.
+
+8. One of the key factors of emotional intelligence is
+a. Self-awareness.
+b. Self-management.
+c. Social awareness.
+d. All of the above.
+
+9. The Wechsler adult intelligence scale can be used to assess eligibility for:
+a. Special educational needs.
+b. Housing benefit.
+c. Disability allowance.
+d. Suicide risk.
+
+10. A worker high in emotional intelligence would engage in such behaviors as:
+a. Recognizing when a coworker needs help but is too embarrassed to ask
+b. Dealing with the anger of a dissatisfied customer.
+c. Being able to tell whether a customer's "maybe" means "yes" or "no."
+d. All of the above
+
+=== CHAPTER (11) ===
+Psychology of Language
+1. The study of the meaning of words is important because
+a. It reveals the connection between language and thought.
+b. People speak different languages and translation becomes important.
+c. It is necessary to follow the development of phonemes by a growing child.
+d. It measures the emotional content of language.
+
+2. Morphemes are:
+a. Speech sounds which have no meaning in themselves
+b. Grammar rules of the language.
+c. The meaning of words and sentences.
+d. The smallest units of meaning in a spoken language.
+
+3. In the development of language, the child by the age of 1 - 2 years:
+a. Combine sentences of 2 words.
+b. Use grammatical rules.
+c. Have vocabulary of 25 words.
+d. Begin to speak.
+
+4. The set of rules that governs the proper use and combination of language symbols is
+a. Syntax.
+b. Semanticity.
+c. Generativity.
+d. Phonology.
+
+5. Infants utter their first words around:
+a. 6 months of age.
+b. 8 months of age.
+c. 12 months of age.
+d. 15 months of age.
+
+6. Learning the speech sounds of the native language is known as:
+a. Semantics.
+b. Grammar.
+c. Syntax.
+d. Phonology.
+
+7. Semantics refers to:
+a. Learning word meanings.
+b. Knowledge of the rules of combining words in sentences.
+c. Learning to communicate with words.
+d. Learning new words.
+
+8. Pragmatics is:
+a. Understanding how communication works.
+b. Learning new words.
+c. Combining words in sentences.
+d. Sound differences between similar words.
+
+9. The suggestion that infants are born as "universal language perceivers" according to Chomsky refers to:
+a. An ability to distinguish between different languages.
+b. A preference for the native language over others.
+c. An inability to distinguish between different languages.
+d. An ability to discriminate between all sounds used in all languages.
+
+10. Syntax is:
+a. Knowledge of how words and phrases can be combined.
+b. Study of word meanings.
+c. Subtle sound differences between similar words.
+d. Perceiving different phonemic categories.
+
+11. Function of language is:
+a. Learning.
+b. Interpersonal communication.
+c. Thinking.
+d. All of the above.
+
+=== CHAPTER (12) ===
+Psychology of Sleep
+1. What did Freud regard as the primary function of dreams?
+a. Enhanced cognition
+b. Wish fulfillment
+c. Memory suppression
+d. Enhanced self-esteem
+
+2. Which of the following is NOT a sleep disorder?
+a. Narcolepsy
+b. Somnambulism
+c. Sleep apnea
+d. Epilepsy
+
+3. An individual is displaying rapid eye movement, suppressed muscle tone, and is difficult to wake up. When s/he does awake, s/he reports dreaming. The cycle of sleep s/he was experiencing is:
+a. Slow wave sleep (SWS)
+b. Stage 1 sleep
+c. Stage 2 sleep
+d. REM sleep
+
+4. What seems to the purpose of atonia during REM sleep?
+a. It keep the person or animal from suddenly waking up
+b. It protects the brain from becoming too synchronized
+c. It prevents night terrors
+d. It prevents the person or animal from acting out their dreams
+
+5. An individual who has difficulty falling asleep and then staying asleep (wakes up at least once during the night) may be suffering from:
+a. Cataplexy
+b. Narcolepsy
+c. Sleep apnea
+d. Insomnia
+
+6. A patient has stereotyped repetitive movements of head and neck, body-rocking and head rolling immediately prior to onset of sleep. Choose one
+a. Hypnic jerks
+b. Nocturnal leg cramps
+c. Rhythmic movement disorder
+d. Shift work sleep disorder
+e. Sleep paralysis
+
+7. A person goes to bed about 2 hours later than usual. He gets up late in the morning and difficulty in going to office on time. His total sleep time and architecture are normal. Choose one
+a. Circadian rhythm sleep disorder
+b. Delayed sleep phase syndrome
+c. advanced sleep phase syndrome
+d. Non 24 hour sleep wake disorder
+e. Shift work sleep disorder
+
+8. A 25-year-old air hostess has problems with her job due to daytime sleepiness. She has difficulty with sleeping at night, but reports no other symptoms. Choose one.
+a. Adjustment sleep disorder
+b. Circadian rhythm disturbance
+c. Idiopathic hypersomnia
+d. Insufficient sleep syndrome
+
+9. A 40-year-old man has trouble with excessive day time sleepiness. His wife has complained that she has to sleep in another room due to his loud snoring at night. She has also heard him gasp for breath on a few occasions. Choose one
+a. Insufficient sleep syndrome
+b. Narcolepsy with cataplexy
+c. Obstructive sleep apnoea
+d. Periodic limb movement disorder
+e. Recurrent hypersomnia
+
+10. A typical night's sleep comprises of ultradian cycles each lasting approximately Choose one answer.
+a. 60 minutes
+b. 30 minutes
+c. 90 minutes
+d. 40 minutes
+e. 10 minutes
+
+11. A 32-year-old woman complains of excessive daytime sleepiness, feeling of unlocking of her knees, which is brought about by laughter. Choose one.
+a. Narcolepsy with cataplexy
+b. Obstructive sleep apnoea
+c. Periodic limb movement disorder
+d. Recurrent hypersomnia
+
+12. The following is seen in REM sleep Choose one answer.
+a. Absence of eye movements
+b. Increased muscle tone
+c. Penile erection
+d. No change in HR
+e. Inactive ear muscles
+
+13. Which of the following is not true about night terrors? Choose one answer.
+a. Sudden arousal with terrified affect
+b. Usually occur in the last third of sleep
+c. Amnesia for the episode
+d. Median age of onset is 6 years
+e. Usually occur in deep sleep
+
+14. The following is not seen in narcolepsy Choose one answer.
+a. Sleep attacks
+b. Auditory hallucinations
+c. Catalepsy
+d. Sleep paralysis
+e. Cataplexy
+
+15. What is polysomnography?
+a. The technique of recording activity during sleep
+b. The third stage of sleep
+c. The third stage of awareness
+d. A medical condition which produces insomnia
+e. A form of treatment for sleep apnea
+
+16. How many stages comprise Non-REM sleep?
+a. 2
+b. 5
+c. 3
+d. 1
+e. 4
+
+17. Wish fulfillment is an aspect of which theory of dreaming?
+a. Evolutionary
+b. The restorative theory
+c. Cognitive-behavioral
+d. Freudian
+e. The problem solving theory
+
+18. Which of the following accurately describes people who have sleep apnea?
+a. They tend to be alert during the day
+b. They stop breathing periodically during the night
+c. They tend to sleep very heavily at night
+d. All of the above
+
+19. What type of brain waves predominates in stage 4 sleep?
+a. Delta waves
+b. Beta waves
+c. Theta waves
+d. Alpha waves
+
+20. Beta waves are to wakefulness as delta waves are to deep sleep.
+a. Alpha, beta
+b. Beta, delta
+c. Alpha, delta
+d. Beta, theta
+
+=== CHAPTER (13) ===
+Psychology of Motivation
+1. Food. Air and drink are kinds of:-
+a. Inherited physiological motives.
+b. Acquired general motives.
+c. Inherited exploratory motives.
+d. Culture based motives.
+e. None of the above.
+
+2. The main neurotransmitter responsible about motivation is:-
+a. Serotonin.
+b. Dopamine.
+c. Glycine.
+d. Acetylcholine.
+e. Glutamate.
+
+3. According to Freud one of the following is correct:-
+a. Motivation is acquired through learning.
+b. Motivation developed due to conditioning.
+c. Eros is the death instinct.
+d. Thanatos is the life instinct.
+e. Suicide is due to inward direction of thanatos.
+
+4. According to Abraham Maslow:-
+a. Human behavior is directed by sex and aggression.
+b. Human beings start his/her development of motivation from the tip of hierarchy.
+c. Human being always can pass to higher level from the hierarchy without satisfaction of the lower level.
+d. Feeling safe and secure is one of the lower levels of hierarchy.
+e. Innovation and creation are present at the base of the hierarchy.
+
+5. Self-actualization is:-
+a. A continuous state of success and achievement a human being can attain.
+b. A psychodynamic concept presented with Freud.
+c. Achieved at the base of hierarchy of needs.
+d. One of the important physiological needs.
+e. A concept introduced by Abraham Maslow.
+
+=== CHAPTER (14) ===
+Psychology of Emotions
+1- Which of the following is classed as a basic emotion?
+a. Guilt
+b. Shame
+c. Jealousy
+d. Disgust
+
+2- According to the Cannon-Bard theory of emotion:
+a. Emotional experience and physiological arousal occur at the same time
+b. Emotional experience precedes physiological arousal
+c. Physiological arousal precedes emotional experience
+d. We cannot experience different emotions
+
+3- According to the James-Lange theory of emotion:
+a. Emotional experience and physiological arousal occur at the same time
+b. Emotional experience precedes physiological arousal
+c. Physiological arousal precedes emotional experience
+d. We cannot experience different emotions
+
+4- According to the two-factor theory of emotion, emotion equals:
+a. arousal plus cognition
+b. arousal plus intelligence
+c. attribution plus explanation
+d. attribution plus cognition
+
+5- During emotional states, epinephrine and norepinephrine are released because of activation of which of the following?
+a. Sympathetic nervous system
+b. Cortex
+c. Thalamus
+d. Amygdala
+
+6- Damage to the right hemisphere could cause an inability to recognize and interpret emotions.
+a. Left
+b. Right
+c. Middle
+d. Hypothetical
+
+=== CHAPTER (15) ===
+Psychology of Stress
+1. Extreme fatigue, exhaustion and burnout are all signs of:
+a. Short term stress
+b. Long term stress
+c. Behavioral stress
+d. Emotional stress
+
+2. The type of stress when the body reacts to meet the demands of a physically or emotionally threatening situation is known as:
+a. survival stress
+b. negative stress
+c. work related stress
+d. internally generated stress
+
+3. Which of the following statements is false in relation to stress?
+a. When under stress, the entire body becomes tense and posture changes.
+b. Large amounts of time spent in front of a computer can result in eyestrain headaches.
+c. Tension uses up energy, but the energy is largely productive.
+d. Muscle tension affects our ability to function well.
+
+4. Which of the following effects on the body are associated with the alarm stage of stress as defined by Dr. Selye?
+a. Increased heart and ventilation rate
+b. Colds and flu
+c. High blood pressure
+d. Anxiety and depression
+
+5. Which of the following is a symptom of long term stress?
+a. Dry mouth
+b. Headaches
+c. Nausea
+d. Increased sweating
+
+6. The best way to protect the body from the harmful effects of stress is to:
+a. Learn how to avoid it
+b. Learn how to manage it
+c. Take your anger out on inanimate objects
+d. Take a long walk and bottle up your frustration
+
+7. Extreme fatigue, exhaustion and burnout are all signs of:
+a. Short term stress
+b. Long term stress
+c. Behavioral stress
+d. Emotional stress
+
+8. The type of stress when the body reacts to meet the demands of a physically or emotionally threatening situation is known as:
+a. Survival stress
+b. Negative stress
+c. Work related stress
+d. Internally generated stress
+
+9. Which of the following statements is false?
+a. Stress is the imbalance between the demands of everyday life and the ability to cope.
+b. Too much stress can affect a person's ability to function effectively.
+c. Stress is caused by external pressures such as work
+.d. Stress can involve any interference that disturbs a person's emotional and physical wellbeing.
+
+10. Which of the following is a symptom of short term stress?
+a. Rapid breathing
+b. Digestive problems
+c. Excessive tiredness
+d. Mood changes
+
+11. Which hormone increases in production when the body is under stress?
+a. Thyroxine
+b. Adrenaline
+c. Oestrogen
+d. Oxytocin
+
+12. Which of the following factors may affect the body's capacity to deal with stress effectively?
+a. Age
+b. psychological factors
+c. physiological reserve
+d. All of the above.
+
+13. Regarding stress:
+a. Stimulus models take into account the person interacting with the environment
+b. Response models view stress as the non-specific response of the body to the demands placed upon it
+c. Response models take into account the psychological reactions to stress
+d. The general adaptation syndrome includes alarm reaction, resistance and relaxation
+e. In transactional models the individual is not seen as an active participant in the process of emotional appraisal
+
+14. Physiological reactions to stress include all of the following, except:
+a. Increased metabolic rate
+b. Increased heart rate
+c. Constriction of pupil
+d. Secretion of endorphins and ACTH
+e. Release of extra sugar from the liver
+
+15. Regarding stress, all of the following are true, except:
+a. Positive events can be stressful
+b. Assault victims are twice as likely to develop mental health problems at some time after the assault
+c. The more uncontrollable the event seems, the less likely it is to be perceived as stressful
+d. Predictability of the occurrence of a stressful event reduces the severity of the stress
+e. Employed mothers are more likely to develop heart disease
+
+16. Regarding stress, all of the following are true, except:
+a. Type A personality was described by Friedman and Rosenman
+b. Type A personality is related to increased proneness to heart attack
+c. It is possible to modify type A personality
+d. Type B personality strives for achievement with time urgency
+e. Several studies have found that a person's level of hostility is a better predictor of heart attack than the person's overall level of type A behaviour
+
+17. The following defence mechanisms used to cope with stress are all correctly matched, except:
+a. Denial-Concentration only on the current task
+b. Projection-Empathy
+c. Rationalization-Substitution of other thoughts for disturbing ones
+d. Repression-Suppression of inappropriate feelings
+e. Isolation-Objectivity
+
+18. During an encounter judged as stressful, cortisol is released by the
+a. Sympathetic nervous system
+b. Hypothalamus
+c. Pituitary gland
+d. Adrenal glands
+
+19. All of the following are true of post-traumatic stress disorder (PTSD), except:
+a. It arises within 6 months of exposure to the traumatic event
+b. Autonomic disturbances are present
+c. About 50% of people exposed to a potentially traumatic event develop the condition
+d. Female gender is a vulnerability factor
+e. Viewing the dead body of a relative after a disaster is predictive of lower PTSD
+
+20. The release of corticosteroids decreases the effectiveness of the immune system in responding to prolonged stress.
+a. Corticosteroids
+b. Endorphins
+c. Dopamine
+d. Catecholamines
+e. Serotonin
+
+21. At the time of acute stress, the adrenal medulla releases catecholamines that grows heart rate and respiration.
+a. Endorphins
+b. Dopamine
+c. Catecholamines
+d. Corticosteroids
+e. Acetylcholine
+
+22. Type A personalities are at a major risk for coronary heart disease.
+a. Type D
+b. Type B
+c. Optimistic
+d. Type C
+e. Type A
+
+=== CHAPTER (16) ===
+Sensory Deprivation
+1. Which of the following is wrong about sensory deprivation?
+a. It is the result of increased sensory input.
+b. Caused by sensory monotony.
+c. There is absolute absence of external sensory stimuli.
+d. There is increased level of nor-epinephrine level.
+
+2- Patients who are isolated in wars like intensive care units are to develop symptoms of:
+a. Agression.
+b. Frustration.
+c. Amnesia.
+d. Sensory deprivation.
+
+3. Easy suggestibility, behavioral disturbances, Irritability and hallucinations are symptoms of:
+a. Insomnia.
+b. Mental retardation.
+c. Sensory deprivation.
+d. Personality disorder.
+
+4. All of the following are effects sensory deprivation except:
+a. Illusions & hallucinations.
+b. Anxiety.
+c. Decreased concentration.
+d. Decreased sensitivity to pain.
+
+=== CHAPTER (17) ===
+Social Psychology
+1. Locus of control refers to Choose one answer.
+a. Causal explanations for self-perception
+b. The tendency for group decisions to be more extreme than individual decisions
+c. The increase in obedience behaviour when encouraged by authority figures
+d. Placing the onus of responsibility within or outside self
+e. The characteristic of an authoritarian leader
+
+2. Cognitive dissonance can result in a change in Choose one answer.
+a. Obedience
+b. Conformity
+c. Group behaviour
+d. Attribution
+e. Attitudes
+
+3. In social psychology, conformity refers to which of the following. Choose one answer.
+a. Is the change that occurs in response to minority influence?
+b. A change in belief or behaviour in response to group pressure
+c. Refers to change in behaviour in response to a command or order from an authority figure
+d. Is evident in the phenomena of bystander effect
+e. Is the result of group polarisation
+
+4. A family who migrated to the U.S.A successfully manages to adapt to the culture (especially at work), whilst managing to retain some of their traditions and beliefs. This is an example of which of the following? Choose one answer.
+a. Enculturation
+b. Acculturation
+c. Assimilation
+d. Melting pot
+e. Accommodation
+
+5. A doctor leading a clinical team is most likely to create commitment rather than compliance by using which leadership style? Choose one answer.
+a. Coercive
+b. Autocratic
+c. Bureaucratic
+d. Democratic
+e. Laissez-faire
+
+6. Social discrimination is most likely to stem from Choose one answer.
+a. Aggressive behaviour in the light of frustration of needs
+b. Prejudices arising from stereotypes
+c. Obedience to authority
+d. Lack of effective leadership
+e. Conforming to group pressures
+
+7. Cognitive dissonance theory does not include Choose one answer.
+a. Selective perception
+b. Attributional principles
+c. Selective exposure
+d. Selective interpretation
+e. Selective attention
+
+8. In an experiment in social psychology, trainee soldiers are made to eat fried cockroaches. Eating them may involve: Choose one answer.
+a. Deindividuation
+b. Adoption of new cognitions
+c. In-group-out-group competition
+d. Group think
+e. Psychological defence mechanism of denial
+
+9. The psychology of attribution: Choose one answer.
+a. State that people over-emphasise the personal influence to explain observed behaviour in others
+b. Refer to a person's individual personality traits
+c. Refers to the cognitive labelling theory which assigns causal explanations to observed events
+d. Is related to the locus of control
+e. Refer to the association between an event, person or feeling and the situation
+
+10. Changes in attitudes can be brought about by Choose one answer.
+a. Force
+b. Persuasion
+c. Conformity
+d. Obedience
+e. Propaganda
+
+11. Central tendency bias is a common occurrence on Choose one answer.
+a. Likert scales
+b. Direct questioning
+c. Scalogram
+d. Direct observation
+e. Repertory grid
+
+12. The drive-theory of aggressive behaviour states that aggression results from Choose one answer.
+a. Observational learning
+b. Poor frustration tolerance
+c. Long-term substance misuse
+d. easy access to weapons
+e. Depiction of violence in the media
+
+13. The theory of mind is not well developed in which of the following disorders? Select one:
+a. Anxiety disorders
+b. Psychosomatic disorders
+c. Depressive disorders
+d. Autistic spectrum disorders
+e. All of the above
+
+14. Vulnerability to conform with the group is more in those that are Select one:
+a. Less intelligent
+b. Self-reliant
+c. Expressive.
+d. Socially able
+e. Intelligent
+
+15. The first aspect of self-concept to develop is the Select one:
+a. Self-actualisation
+b. Self-efficacy
+c. Self-image
+d. Self esteem
+e. Bodily self
+
+16. Which one of the following is a secondary drive? Select one:
+a. Sex
+b. Play
+c. Food
+d. Water
+e. None of the above
+
+17. Attitudes do not always correlate with one's behaviours. The attitudes that most accurately predict behaviour are those that are Select one:
+a. Broad and not task specific
+b. Not emotionally valued
+c. Flexible and changeable
+d. Not based on one's own life experiences
+e. Strong and consistent
+
+18. A candidate who has appeared for a mock exam before the actual exam scores better than a candidate who has not. This is called Select one:
+a. Practice effect
+b. Hawthorne effect
+c. Observer effect
+d. Regression of mean
+e. Halo effect
+
+19. A patient feels unhappy with respect to one aspect of his life. Soon he observes that this unhappiness affects several other aspects of his life as well, resulting in a depressed state of mind. Which of the following types of cognitive bias is most likely to be relevant to this description? Select one:
+a. Domino effect
+b. Recall bias
+c. Stockholm effect
+d. Hawthorne effect
+e.Attributional fallacy
+
+20. Tom is a student who attributes a good grade on an exam to his intelligence and hard work but a poor grade to the teacher's poor ability and unfair test questions. He is exhibiting; Select one:
+a. Negativity bias
+b. Attentional bias
+c. Barnum effect
+d. Self-serving bias
+e. Just world hypothesis
+
+=== CHAPTER (18) ===
+Psychology of Aggression and Violence
+1. Aggression always
+a. Is committed by someone who has been deliberately provoked
+b. Involves intent to harm someone
+c. Causes physical pain
+d. Involves emotional arousal
+
+2. The murders committed by mobster" hit men" provide an example of
+a. How catharsis can reduce aggression
+b. Instrumental aggression
+c. Emotional aggression
+d. Silent aggression
+
+3. To know whether people are frustrated we need to know
+a. Their level of deprivation and their power
+b. Their wants and their intelligence
+c. Their need and their age
+d. Their expectations and their attainment
+
+4. In a revision of frustration aggression theory, Berkowitz theorized that
+a. Frustration is instinctive
+b. Aggression cues can realise bottled-up anger
+c. Frustration produces escape more often than aggression
+d. Aggression is learned through a modeling effect
+
+5. A person kicking a cat after losing a game of checkers is an example of
+a. Regression
+b. Relative Frustration
+c. The weapons effect
+d. Displacement
+
+6. Research has shown a positive correlation between aggression and the level of
+a. GABA
+b. Testosterone
+c. Acetylcholine
+d. Estrogen
+
+7. Name three explanation of group aggression
+a. Importation model, deprivation model, xenophobia
+b. Serotonin, dopamine, testosterone
+c. Power-threat hypothesis, dehumanisation, xenophobia
+d. Power-threat hypothesis, sexual jealousy, infidelity
+
+8. What are the evolutionary explanations of Aggression?
+a. Importation model, deprivation model, xenophobia
+b. Sexual jealousy, infidelity
+c. Serotonin, dopamine, testosterone
+d. Power-threat hypothesis, sexual jealousy, infidelity
+
+9. What art the neural explanations of Aggression?
+a. Importation model, deprivation model, xenophobia
+b. Genes, MAOA
+c. Power-threat hypothesis, sexual jealousy, infidelity
+d. Serotonin, dopamine, testosterone
+
+10. What are the genetic explanations of Aggression and what types of studies do you need to mention?
+a. Genes MAOA, lab study, natural, field
+b. importation model, deprivation model, xenophobia and lab studies
+c. Serotonin, dopamine, testosterone
+d. Genes MAOA, twin studies, adoption studies
+
+11. Which personality type has been associated with more competitiveness, impatience and hostile aggression?
+a. Egnocentric
+b. Type A
+c. Type B
+d. Psychopathic
+
+12. Which of these factors is not a situational factor which may result in aggression?
+a. Physical environment
+b. Overcrowding
+c. Social deprivation
+d. Attribution
+
+13. What is a relationship between heat and violent crime?
+a. Loglinear
+b. Curvilinear
+c. Positive correlation
+d. Negative correlation
+
+14. According to Freud what function does aggression perform?
+a. Promotes survival
+b. Self-destruction
+c. Restore balance
+d. Pieces the ego
+
+15. Physical & Verbal behavior intended to hurt someone is called:
+a. Attack
+b. Perception
+c. Aggression
+d. None of above
+
+16. Verbal aggression verbally by means of:
+a. Killing someone
+b. Insult or attempts to damage another's reputation
+c. Both of these
+d. None of the above
+
+17. Children shows their aggression by:
+a. Playing
+b. Laughing
+c. Destroying toys
+d. None
+
+18. How many types of aggression?
+a. 2
+b. 3
+c. 4
+d. 5
+
+19. How many types of Hostile aggression?
+a. 3
+b. 4
+c. 7
+d. 11
+
+20. The leading researches into SLT and aggression were who?
+a. heller
+b. bandura
+c. keller and wander
+d. zimbardo
+
+21. We attack hurt and sometimes kill each other?
+a. Aggression
+b. Perception
+c. Direct Aggression
+d. Active Aggression
+
+22. Children destroying their toys, tearing the pages of a copy.
+a. Perception
+b. Both
+c. Aggression
+d. None of these
+
+23. Types of aggression
+a. Selectively Stimuli
+b. Organizing
+c. Receiving Stimuli
+d. Hostile Aggression
+
+24. He starts hurting himself with a long-time plan.
+a. Indirect Aggression
+b. Passive Aggression
+c. Active Aggression
+d. Direct Aggression
+
+25. Passive Aggression
+a. Cutting his nerves
+b. Smoking
+c. Suicide
+d. Jumping
+</script>
+
+<script>
+// Parse questions
+const QUIZ_DATA = [];
+(function parseData() {
+    const raw = document.getElementById('rawData').textContent;
+    const lines = raw.split('\n');
+    let chapter = '', buffer = [], pending = false;
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (line.includes('=== CHAPTER')) { if (buffer.length) flush(chapter); buffer=[]; pending=true; continue; }
+        if (pending && line) { chapter=line; pending=false; continue; }
+        if (/^\d+\./.test(line)) { if (buffer.length) flush(chapter); buffer=[line]; }
+        else if (buffer.length) buffer.push(line);
+    }
+    if (buffer.length) flush(chapter);
+    function flush(ch) {
+        if (!ch || !buffer.length) return;
+        const m = buffer[0].match(/^(\d+)\.\s*(.*)/);
+        if (!m) return;
+        let qNum=parseInt(m[1]), qText=m[2]||'', opts={}, expl='', curOpt=null;
+        for (let i=1;i<buffer.length;i++) {
+            const line=buffer[i], trim=line.trim(); if (!trim) continue;
+            const om=trim.match(/^([a-e])\.(.*)/);
+            if (om) { curOpt=om[1]; opts[curOpt]=om[2].trim(); }
+            else if (curOpt) { if (trim.includes('N.B.')||trim.startsWith('If you chose')) expl+=(expl?' ':'')+trim; else opts[curOpt]+=' '+trim; }
+            else qText+=' '+trim;
+        }
+        qText=qText.replace(/\s+/g,' ').trim();
+        if (qText) QUIZ_DATA.push({number:qNum,chapter:ch,question:qText,options:opts,explanation:expl});
+    }
+})();
+
+// Quiz state
+let currentQuestions=[], currentIndex=0, userAnswers={}, timerInterval, secondsElapsed=0, selectedChapters=new Set(), chapters=[];
+
+function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function initWelcome(){
+    chapters=[...new Set(QUIZ_DATA.map(q=>q.chapter).filter(c=>c))];
+    document.getElementById('totalQCount').textContent=QUIZ_DATA.length;
+    document.getElementById('totalChapters').textContent=chapters.length;
+    const grid=document.getElementById('chapterGrid'); grid.innerHTML='';
+    chapters.forEach(ch=>{
+        const count=QUIZ_DATA.filter(q=>q.chapter===ch).length;
+        const card=document.createElement('div'); card.className='chapter-card'; card.dataset.chapter=ch;
+        card.innerHTML=`<div class="check-icon"><i class="fas fa-check-circle"></i></div><h4>${ch}</h4><span>${count} questions</span>`;
+        card.onclick=()=>toggleChapter(ch,card); grid.appendChild(card);
+    });
+}
+function toggleChapter(ch,card){ if(selectedChapters.has(ch)){selectedChapters.delete(ch);card.classList.remove('active');}else{selectedChapters.add(ch);card.classList.add('active');} }
+function selectAllChapters(){ const cards=document.querySelectorAll('.chapter-card'); if(selectedChapters.size===chapters.length){selectedChapters.clear();cards.forEach(c=>c.classList.remove('active'));}else{cards.forEach(c=>{selectedChapters.add(c.dataset.chapter);c.classList.add('active');});} }
+function startQuiz(){ if(!selectedChapters.size){alert('Select at least one chapter!');return;} currentQuestions=QUIZ_DATA.filter(q=>selectedChapters.has(q.chapter)).sort(()=>Math.random()-0.5); currentIndex=0;userAnswers={};secondsElapsed=0; showScreen('quizScreen');startTimer();renderQuestion(); }
+function startTimer(){ clearInterval(timerInterval); timerInterval=setInterval(()=>{secondsElapsed++;const m=Math.floor(secondsElapsed/60).toString().padStart(2,'0'),s=(secondsElapsed%60).toString().padStart(2,'0');document.getElementById('timerText').textContent=`${m}:${s}`;},1000);}
+function stopTimer(){ clearInterval(timerInterval); }
+function renderQuestion(){ const q=currentQuestions[currentIndex],total=currentQuestions.length; document.getElementById('qNumber').innerHTML=`<i class="fas fa-question-circle"></i> Q${currentIndex+1}/${total}`; document.getElementById('qChapter').textContent=q.chapter||'General'; document.getElementById('qText').textContent=`${q.number}. ${q.question}`; const optsDiv=document.getElementById('qOptions');optsDiv.innerHTML=''; Object.entries(q.options).forEach(([key,val])=>{const div=document.createElement('div');div.className='option'+(userAnswers[currentIndex]===key?' selected':'')+(userAnswers[currentIndex]?' disabled':'');div.innerHTML=`<div class="option-letter">${key.toUpperCase()}</div><div class="option-text">${val}</div>`;div.onclick=()=>{if(!userAnswers[currentIndex])selectOption(key);};optsDiv.appendChild(div);}); document.getElementById('feedbackCorrect').classList.remove('show'); if(userAnswers[currentIndex]&&q.explanation){document.getElementById('noteText').textContent=q.explanation;document.getElementById('feedbackIncorrect').classList.add('show');}else{document.getElementById('feedbackIncorrect').classList.remove('show');} document.getElementById('prevBtn').style.visibility=currentIndex===0?'hidden':'visible'; document.getElementById('nextBtn').innerHTML=currentIndex===total-1?'Finish <i class="fas fa-flag-checkered"></i>':'Next <i class="fas fa-arrow-right"></i>'; document.getElementById('progressBar').style.width=`${((currentIndex+1)/total)*100}%`; }
+function selectOption(key){ if(userAnswers[currentIndex])return; userAnswers[currentIndex]=key; renderQuestion(); const q=currentQuestions[currentIndex]; if(q.explanation){document.getElementById('noteText').textContent=q.explanation;document.getElementById('feedbackIncorrect').classList.add('show');} }
+function nextQuestion(){ if(currentIndex<currentQuestions.length-1){currentIndex++;renderQuestion();}else{finishQuiz();} }
+function prevQuestion(){ if(currentIndex>0){currentIndex--;renderQuestion();} }
+function finishQuiz(){ stopTimer();showScreen('resultsScreen'); const answered=Object.keys(userAnswers).length, skipped=currentQuestions.length-answered, percent=Math.round((answered/currentQuestions.length)*100); document.getElementById('resultPercent').textContent=`${percent}%`; document.getElementById('resultCircle').style.setProperty('--progress',`${percent}%`); let msg='Keep Learning!';if(percent>=90)msg='Outstanding! You are a master!';else if(percent>=70)msg='Great job! Strong knowledge.';else if(percent>=50)msg='Good effort! Room for improvement.'; document.getElementById('resultMessage').textContent=msg; document.getElementById('answeredCount').textContent=answered; document.getElementById('skippedCount').textContent=skipped; document.getElementById('totalQuizQ').textContent=currentQuestions.length; const m=Math.floor(secondsElapsed/60).toString().padStart(2,'0'),s=(secondsElapsed%60).toString().padStart(2,'0');document.getElementById('timeTaken').textContent=`${m}:${s}`; const review=document.getElementById('reviewList');review.innerHTML=''; currentQuestions.forEach((q,idx)=>{const div=document.createElement('div');div.className='review-item '+(userAnswers[idx]?'correct-item':'incorrect-item');div.innerHTML=`<span>Q${idx+1}: ${q.question.substring(0,50)}${q.question.length>50?'...':''}</span><span>${userAnswers[idx]?'<i class="fas fa-check"></i> '+userAnswers[idx].toUpperCase():'<i class="fas fa-minus"></i> Skipped'}</span>`; review.appendChild(div);}); createConfetti();}
+function createConfetti(){for(let i=0;i<50;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.backgroundColor=['#667eea','#764ba2','#f093fb','#48bb78','#f56565','#ed8936'][Math.floor(Math.random()*6)];c.style.animationDuration=(Math.random()*2+2)+'s';c.style.animationDelay=(Math.random()*2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}}
+function restartQuiz(){goHome();} function goHome(){stopTimer();secondsElapsed=0;document.getElementById('timerText').textContent='00:00';showScreen('welcomeScreen');} function quitQuiz(){if(confirm('Are you sure you want to quit?'))goHome();} function toggleTheme(){alert('Dark mode toggle would work here!');} function createParticles(){const c=document.getElementById('bgAnimation');for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*20+5;p.style.width=s+'px';p.style.height=s+'px';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDuration=(Math.random()*10+5)+'s';p.style.animationDelay=(Math.random()*5)+'s';c.appendChild(p);}}
+document.addEventListener('DOMContentLoaded',()=>{initWelcome();createParticles();});
+</script>
+</body>
+</html>
